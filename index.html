@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8">
+<title>ADRA krasovkasi</title>
+<meta name="claude:search" content="ADRA adras panelli krasovkasining interaktiv 3D ko'rgazmasi. Krasovkani aylantirib ko'rish, to'rtta adras panelini almashtirish va kamera ishlaydigan saytda uni oyoqda real vaqtda kiyib ko'rish mumkin. Virtual try-on, 3D sneaker showroom.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--st:#8f1a2b;--ink:#1a1614;--paper:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 'Golos Text',system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:700;line-height:1.08;margin:0;text-wrap:balance}p{margin:0}
+button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:48px}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#stage{position:relative;height:100svh;min-height:600px;max-height:1000px;background:var(--st);color:#fff;transition:background .5s;overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+#cv:active{cursor:grabbing}
+.top{position:absolute;inset:0 0 auto;padding:22px clamp(18px,4vw,56px);pointer-events:none}
+.top svg{height:62px;display:block}
+.top h1{font-size:clamp(32px,5.2vw,52px);max-width:12em;margin-top:18px}
+.ctl{position:absolute;inset:auto 0 0;padding:0 clamp(18px,4vw,56px) 24px;display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;pointer-events:none}
+.ctl>*{pointer-events:auto}
+.sw{display:flex;gap:10px}
+.sw button{background:none;padding:0;width:72px;font-size:15px;line-height:1.3}
+.sw i{display:block;height:52px;border-radius:26px 26px 8px 8px;background-size:130px;margin-bottom:5px;border:3px solid transparent;background-clip:padding-box}
+.sw [aria-pressed=true] i{border-color:#fff}.sw [aria-pressed=true]{font-weight:700}
+.go{background:#fff;color:#1a1614;font-weight:700;padding:0 28px;min-height:58px;border-radius:29px;font-size:18px}
+#note{max-width:30em;font-size:15px}
+@media(max-width:640px){.ctl{flex-direction:column;align-items:stretch}.sw button{flex:1;width:auto}.top h1{font-size:32px;margin-top:12px}.top svg{height:50px}}
+</style>
+<section id="stage">
+  <canvas id="cv" aria-label="ADRA krasovkasining 3D modeli. Aylantirish uchun suring."></canvas>
+  <div class="top"><svg id="lg" viewBox="60 55 1010 730" role="img" aria-label="ADRA" fill="#fff" fill-rule="evenodd"></svg>
+    <h1>Adrasni oyog'ingizda ko'ring</h1></div>
+  <div class="ctl"><div class="sw" id="sw" role="group" aria-label="Adras paneli"></div>
+    <button class="go" id="go">Kiyib ko'rish</button><p id="note" hidden></p></div>
+</section>
+
+<style>
+.how{padding:clamp(44px,7vw,88px) clamp(18px,4vw,56px);max-width:1240px;margin:auto}
+.how h2{font-size:clamp(28px,4vw,42px);max-width:15em}
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,48px);margin-top:36px}
+.st h3{font-size:22px;margin:16px 0 4px}.st canvas{width:100%;display:block}
+@media(max-width:700px){.st{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--st);color:#fff;transition:background .5s;padding:clamp(36px,6vw,72px) clamp(18px,4vw,56px)}
+.box div{max-width:1128px;margin:auto;display:flex;flex-wrap:wrap;gap:12px 64px;align-items:baseline;justify-content:space-between}
+.box h2{font-size:clamp(28px,4vw,42px)}.box p{max-width:34em}
+</style>
+<section class="how"><h2>Bitta krasovka, to'rt xil ko'rinish</h2><div class="st">
+  <div><canvas id="s1"></canvas><h3>Oching</h3><p>Yon panelni tez yechiladigan mexanizm bilan bo'shating.</p></div>
+  <div><canvas id="s2"></canvas><h3>Almashtiring</h3><p>Eski panelni chiqarib, o'rniga yangi adrasni qo'ying.</p></div>
+  <div><canvas id="s3"></canvas><h3>Kiying</h3><p>Panelni qulflang. Krasovkangiz bir necha soniyada yangilandi.</p></div></div></section>
+<section class="box"><div><h2>Qutida nima bor</h2><p>Bir juft ADRA krasovkasi va yana 3 ta adras to'plami: yon hamda tovon panellari.</p></div></section>
+
+<style>
+#qr{border:0;border-radius:20px;padding:28px;max-width:min(400px,92vw);color:#1a1614;background:#fff;text-align:center}
+#qr::backdrop{background:rgba(10,5,5,.6)}#qr svg{width:220px;height:220px;display:block;margin:16px auto}
+#qr h2{font-size:26px}#qr button{width:100%;border-radius:24px;background:#eee8e2;margin-top:10px}
+#ar{position:fixed;inset:0;background:#111;color:#fff;z-index:10}
+#ar canvas{position:absolute;inset:0;width:100%;height:100%}#ARC{z-index:4;pointer-events:none}
+.ui{position:absolute;z-index:6;left:0;right:0;padding:16px;text-shadow:0 1px 6px #0009}
+.ui.b{bottom:0;padding-top:60px;background:linear-gradient(transparent,#000b);padding-bottom:max(18px,env(safe-area-inset-bottom));display:grid;gap:14px;justify-items:center}
+.ui .sw button{width:68px}
+#msg{position:absolute;z-index:5;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:24px;background:var(--st)}
+#msg h2{font-size:28px;max-width:13em}#msg p{max-width:26em}#bar{width:220px;height:8px;border-radius:4px;background:#fff4;overflow:hidden}#bar i{display:block;height:100%;width:0;background:#fff}
+#hint{background:#000a;border-radius:22px;padding:10px 18px;margin:0 56px 0 0;width:fit-content}
+.x{position:absolute;right:14px;top:14px;width:48px;border-radius:24px;background:#000a;font-size:24px;z-index:7}
+#who{display:flex;background:#000a;border-radius:26px;padding:4px}#who button{background:none;border-radius:22px;padding:0 18px;min-height:44px;font-size:16px;color:#fff}#who [aria-pressed=true]{background:#fff;color:#1a1614}
+#snap{width:74px;height:74px;border-radius:50%;background:#fff;border:6px solid #fff8;background-clip:padding-box}
+#shot{position:absolute;inset:0;z-index:8;background:#111;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:14px;padding:16px;justify-items:center}
+#shot img{max-width:100%;max-height:100%;border-radius:14px}#shot div{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#shot a,#shot button,#msg button{background:#fff;color:#1a1614;border-radius:24px;padding:12px 22px;font-weight:700;text-decoration:none;min-height:48px;line-height:24px}
+</style>
+<dialog id="qr"><h2>Telefoningizda oching</h2><div id="qrs"></div><p>Kamerani kodga qarating, keyin oyog'ingizga.</p><button id="here">Shu qurilma kamerasini ishlatish</button><button id="qx">Yopish</button></dialog>
+<div id="ar" hidden><canvas id="HTC"></canvas><canvas id="ARC"></canvas>
+  <div id="msg"><h2 id="mt"></h2><p id="mp"></p><div id="bar"><i></i></div><button id="retry" hidden>Qayta urinish</button></div>
+  <div class="ui"><p id="hint" aria-live="polite" hidden>Kamerani oyog'ingizga qarating</p></div><button class="x" id="cl" aria-label="Yopish">×</button>
+  <div class="ui b" id="aui" hidden><div id="who" role="group" aria-label="Kimning oyog'i"><button data-o="0" aria-pressed="true">O'zimniki</button><button data-o="1" aria-pressed="false">Boshqa odamniki</button></div><div class="sw" id="sw2" role="group" aria-label="Adras paneli"></div><button id="snap" aria-label="Suratga olish"></button></div>
+  <div id="shot" hidden><img id="si" alt="Suratingiz"><div><button id="share">Ulashish</button><a id="dl" download="adra.jpg">Saqlash</a><button id="back">Davom etish</button></div></div>
+</div>
+<script src="lib/three.min.js"></script><script src="lib/qrcode.js"></script><script src="shoe.js"></script><script src="app.js"></script>
+</body></html>
